@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dieta HG</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Dieta HG" />
+<meta name="theme-color" content="#0e2417" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<style>
+  :root{--bg:#0e2417;--card:#173322;--ink:#f2f7f0;--dim:#b9cfba;--green:#3ddc84;--red:#ff6b6b;--gold:#f5c542}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;padding:18px 14px 40px;text-align:center}
+  h1{margin:8px 0 2px;font-size:34px;letter-spacing:2px;color:var(--green)}
+  .sub{color:var(--dim);margin:0 0 18px}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{background:var(--card);color:var(--ink);border:1px solid #2c5a3c;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:700}
+  .tabs button.on{background:var(--green);color:#06280f}
+  section{display:none;max-width:640px;margin:0 auto}
+  section.on{display:block}
+  .card{background:var(--card);border:1px solid #2c5a3c;border-radius:14px;padding:16px;margin:12px 0;text-align:left}
+  .card h2{margin:0 0 10px;text-align:center;color:var(--gold);font-size:21px}
+  .card p{margin:7px 0;font-size:17px;line-height:1.45}
+  .ok{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  label{display:block;text-align:left;margin:12px 0 5px;color:var(--dim);font-weight:700}
+  input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #2c5a3c;background:#0a1a10;color:var(--ink);font-size:17px}
+  .big{background:var(--green);color:#06280f;border:0;border-radius:10px;padding:14px 22px;font-size:18px;font-weight:800;margin-top:14px;width:100%}
+  .del{background:none;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:6px 12px;margin-top:8px}
+  footer{color:var(--dim);margin-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>DIETA HG</h1>
+<p class="sub">Hígado graso · plan, alimentos y registro</p>
+<div class="tabs">
+  <button data-tab="plan" class="on">Plan semanal</button>
+  <button data-tab="alimentos">Alimentos</button>
+  <button data-tab="registro">Registro</button>
+</div>
+
+<section id="plan" class="on"></section>
+
+<section id="alimentos">
+  <div class="card"><h2>✅ Permitidos</h2>
+    <p>Verduras y hortalizas, ensaladas, legumbres.</p>
+    <p>Pescado azul y blanco, pollo y pavo sin piel, huevos.</p>
+    <p>Aceite de oliva virgen extra, frutos secos sin sal, aguacate.</p>
+    <p>Fruta entera, yogur natural sin azúcar, café sin azúcar.</p>
+    <p>Pan, arroz y pasta integrales, en raciones moderadas.</p>
+  </div>
+  <div class="card"><h2>🚫 A evitar</h2>
+    <p>Alcohol, refrescos, zumos y bebidas azucaradas.</p>
+    <p>Dulces, bollería, galletas y chocolate con azúcar.</p>
+    <p>Fritos, embutidos, carnes grasas y procesadas.</p>
+    <p>Harinas refinadas y exceso de pan, arroz y pasta.</p>
+    <p>Salsas industriales y comida ultraprocesada.</p>
+  </div>
+  <div class="card"><h2>Consejos</h2>
+    <p>Agua como bebida principal. Camina 30 minutos al día.</p>
+    <p>Esta app es orientativa y no sustituye a tu médico.</p>
+  </div>
+</section>
+
+<section id="registro">
+  <div class="card">
+    <label>Fecha</label><input type="date" id="fecha" />
+    <label>Desayuno</label><textarea id="desayuno" rows="2"></textarea>
+    <label>Comida</label><textarea id="comida" rows="2"></textarea>
+    <label>Cena</label><textarea id="cena" rows="2"></textarea>
+    <label>Peso (kg)</label><input type="number" step="0.1" id="peso" />
+    <button class="big" id="guardar">Guardar día</button>
+  </div>
+  <div id="historial"></div>
+</section>
+
+<footer>App creada por Yliant Boulanne Varassona · v1</footer>
+<script>
+var PLAN=[
+ ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
+ ["Martes","Huevos revueltos y tomate","Pollo a la plancha con ensalada","Crema de verduras y tortilla francesa"],
+ ["Miércoles","Avena con leche y fresas","Salmón con verduras salteadas","Ensalada de garbanzos y atún"],
+ ["Jueves","Yogur natural con almendras","Pavo con arroz integral y guisantes","Merluza con espárragos"],
+ ["Viernes","Tostada integral con aguacate y huevo","Judías blancas con verduras","Pollo al horno con ensalada"],
+ ["Sábado","Fruta y yogur natural","Pescado azul con patata cocida y ensalada","Revuelto de setas y gambas"],
+ ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco"]
+];
+document.getElementById("plan").innerHTML=PLAN.map(function(d){
+ return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> '+d[1]+'</p><p><span class="ok">Comida:</span> '+d[2]+'</p><p><span class="ok">Cena:</span> '+d[3]+'</p></div>';
+}).join("");
+document.querySelectorAll(".tabs button").forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});
+  document.querySelectorAll("section").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");document.getElementById(b.dataset.tab).classList.add("on");
+ };
+});
+function leer(){try{return JSON.parse(localStorage.getItem("dieta-hg-registro")||"[]")}catch(e){return[]}}
+function pintar(){
+ var h=document.getElementById("historial");
+ var datos=leer().sort(function(a,b){return b.fecha<a.fecha?-1:1});
+ h.innerHTML=datos.map(function(d,i){
+  return '<div class="card"><h2>'+d.fecha+(d.peso?' · '+d.peso+' kg':'')+'</h2>'+
+   (d.desayuno?'<p><span class="ok">Desayuno:</span> '+d.desayuno+'</p>':'')+
+   (d.comida?'<p><span class="ok">Comida:</span> '+d.comida+'</p>':'')+
+   (d.cena?'<p><span class="ok">Cena:</span> '+d.cena+'</p>':'')+
+   '<button class="del" data-del="'+d.fecha+'">Borrar</button></div>';
+ }).join("")||'<p class="sub">Aún no hay días guardados.</p>';
+ h.querySelectorAll("[data-del]").forEach(function(b){
+  b.onclick=function(){
+   localStorage.setItem("dieta-hg-registro",JSON.stringify(leer().filter(function(d){return d.fecha!==b.dataset.del})));
+   pintar();
+  };
+ });
+}
+document.getElementById("fecha").value=new Date().toISOString().slice(0,10);
+document.getElementById("guardar").onclick=function(){
+ var d={fecha:document.getElementById("fecha").value,
+  desayuno:document.getElementById("desayuno").value.trim(),
+  comida:document.getElementById("comida").value.trim(),
+  cena:document.getElementById("cena").value.trim(),
+  peso:document.getElementById("peso").value};
+ if(!d.fecha)return;
+ var datos=leer().filter(function(x){return x.fecha!==d.fecha});
+ datos.push(d);
+ localStorage.setItem("dieta-hg-registro",JSON.stringify(datos));
+ pintar();
+ this.textContent="¡Guardado!";
+ var b=this;setTimeout(function(){b.textContent="Guardar día"},1500);
+};
+pintar();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
