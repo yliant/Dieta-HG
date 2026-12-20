@@ -72,7 +72,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v3</footer>
+<footer>App creada por Yliant Boulanne Varassona · v4</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
@@ -93,20 +93,20 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.classList.add("on");document.getElementById(b.dataset.tab).classList.add("on");
  };
 });
-var COMPRA=["Yogur natural sin azúcar","Nueces","Almendras","Manzanas","Fresas y fruta variada","Huevos","Tomates","Avena","Leche","Pan integral","Aguacate","Queso fresco",
-"Lentejas","Garbanzos","Judías blancas","Arroz integral","Patatas","Guisantes",
-"Pechuga de pollo","Pavo","Conejo o pollo para guisar","Salmón","Pescado blanco (merluza)","Pescado azul","Atún en conserva al natural","Gambas",
-"Brócoli","Espinacas y ensalada variada","Verduras para crema y sopa","Espárragos","Setas","Cebolla, ajo y zanahoria",
-"Aceite de oliva virgen extra","Especias y hierbas","Café sin azúcar"];
+var COMPRA=[["Yogur natural sin azúcar","4 unidades"],["Nueces","100 g"],["Almendras","100 g"],["Manzanas","3"],["Fresas y fruta variada","500 g"],["Huevos","12"],["Tomates","4"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Queso fresco","200 g"],
+["Lentejas","250 g"],["Garbanzos","250 g"],["Judías blancas","250 g"],["Arroz integral","250 g"],["Patatas","500 g"],["Guisantes","250 g"],
+["Pechuga de pollo","400 g"],["Pavo","200 g"],["Conejo o pollo para guisar","500 g"],["Salmón","200 g"],["Pescado blanco (merluza)","400 g"],["Pescado azul","200 g"],["Atún en conserva al natural","2 latas"],["Gambas","200 g"],
+["Brócoli","1"],["Espinacas y ensalada variada","300 g"],["Verduras para crema y sopa","1 kg"],["Espárragos","1 manojo"],["Setas","250 g"],["Cebolla, ajo y zanahoria","500 g"],
+["Aceite de oliva virgen extra","1 botella"],["Especias y hierbas","al gusto"],["Café sin azúcar","250 g"]];
 function marcados(){try{return JSON.parse(localStorage.getItem("dieta-hg-compra")||"{}")}catch(e){return{}}}
 function pintarCompra(){
  var m=marcados();
- document.getElementById("lista-compra").innerHTML=COMPRA.map(function(item){
+ document.getElementById("lista-compra").innerHTML=COMPRA.map(function(par){ var item=par[0];
   var on=m[item]?" checked":"";
   var estilo=m[item]?' style="text-decoration:line-through;color:var(--dim)"':"";
   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;color:var(--ink);margin:10px 0;cursor:pointer">'+
    '<input type="checkbox" data-item="'+item+'"'+on+' style="width:24px;height:24px;flex:none" />'+
-   '<span'+estilo+'>'+item+'</span></label>';
+   '<span'+estilo+'>'+item+' — <b>'+par[1]+'</b></span></label>';
  }).join("");
  document.querySelectorAll("#lista-compra input").forEach(function(c){
   c.onchange=function(){
