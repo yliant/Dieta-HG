@@ -82,7 +82,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v9</footer>
+<footer>App creada por Yliant Boulanne Varassona · v10</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
@@ -94,7 +94,7 @@ var PLAN=[
  ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco"]
 ];
 document.getElementById("plan").innerHTML=PLAN.map(function(d){
- return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> '+d[1]+'</p><p><span class="ok">Comida:</span> '+d[2]+'</p><p><span class="ok">Cena:</span> '+d[3]+'</p></div>';
+ return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p></div>';
 }).join("");
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
