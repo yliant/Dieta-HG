@@ -91,7 +91,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v16</footer>
+<footer>App creada por Yliant Boulanne Varassona · v17</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
@@ -199,6 +199,36 @@ document.getElementById("limpiar-generica").onclick=function(){
  localStorage.removeItem("dieta-hg-generica"); pintarGenerica();
 };
 pintarGenerica();
+
+/* SINCRONIZAR tildes entre las dos apps */
+var SYNC_URL="https://kvdb.io/2T15PvaoyGamMMjChpKg7F/tildes-dieta";
+var syncUltimo="";
+function estadoTildes(){
+ return {compra:localStorage.getItem("dieta-hg-compra")||"{}",
+          semanal:localStorage.getItem("dieta-hg-semanal")||"{}",
+          generica:localStorage.getItem("dieta-hg-generica")||"{}"};
+}
+function subirTildes(){
+ var cuerpo=JSON.stringify(estadoTildes());
+ if(cuerpo===syncUltimo)return;
+ syncUltimo=cuerpo;
+ fetch(SYNC_URL,{method:"PUT",body:cuerpo}).catch(function(){});
+}
+function bajarTildes(){
+ fetch(SYNC_URL+"?t="+Date.now()).then(function(r){return r.text()}).then(function(txt){
+  if(!txt||txt===syncUltimo)return;
+  var e; try{e=JSON.parse(txt)}catch(x){return}
+  syncUltimo=txt;
+  if(e.compra)localStorage.setItem("dieta-hg-compra",e.compra);
+  if(e.semanal)localStorage.setItem("dieta-hg-semanal",e.semanal);
+  if(e.generica)localStorage.setItem("dieta-hg-generica",e.generica);
+  pintarCompra(); pintarSemanal(); pintarGenerica();
+ }).catch(function(){});
+}
+document.addEventListener("change",function(){setTimeout(subirTildes,50)});
+document.addEventListener("click",function(ev){if(ev.target.id.indexOf("limpiar")===0)setTimeout(subirTildes,50)});
+bajarTildes();
+setInterval(bajarTildes,5000);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
