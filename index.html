@@ -35,11 +35,11 @@
 </head>
 <body>
 <h1>DIETA HG</h1>
-<p class="sub">Hígado graso · plan, alimentos y registro</p>
+<p class="sub">Hígado graso · plan, alimentos y lista de compra</p>
 <div class="tabs">
   <button data-tab="plan" class="on">Plan semanal</button>
   <button data-tab="alimentos">Alimentos</button>
-  <button data-tab="registro">Registro</button>
+  <button data-tab="compra">Lista de compra</button>
 </div>
 
 <section id="plan" class="on"></section>
@@ -65,19 +65,14 @@
   </div>
 </section>
 
-<section id="registro">
-  <div class="card">
-    <label>Fecha</label><input type="date" id="fecha" />
-    <label>Desayuno</label><textarea id="desayuno" rows="2"></textarea>
-    <label>Comida</label><textarea id="comida" rows="2"></textarea>
-    <label>Cena</label><textarea id="cena" rows="2"></textarea>
-    <label>Peso (kg)</label><input type="number" step="0.1" id="peso" />
-    <button class="big" id="guardar">Guardar día</button>
+<section id="compra">
+  <div class="card"><h2>🛒 Para el menú de la semana</h2>
+    <div id="lista-compra"></div>
+    <button class="big" id="limpiar">Desmarcar todo</button>
   </div>
-  <div id="historial"></div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v2</footer>
+<footer>App creada por Yliant Boulanne Varassona · v3</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
@@ -98,40 +93,33 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.classList.add("on");document.getElementById(b.dataset.tab).classList.add("on");
  };
 });
-function leer(){try{return JSON.parse(localStorage.getItem("dieta-hg-registro")||"[]")}catch(e){return[]}}
-function pintar(){
- var h=document.getElementById("historial");
- var datos=leer().sort(function(a,b){return b.fecha<a.fecha?-1:1});
- h.innerHTML=datos.map(function(d,i){
-  return '<div class="card"><h2>'+d.fecha+(d.peso?' · '+d.peso+' kg':'')+'</h2>'+
-   (d.desayuno?'<p><span class="ok">Desayuno:</span> '+d.desayuno+'</p>':'')+
-   (d.comida?'<p><span class="ok">Comida:</span> '+d.comida+'</p>':'')+
-   (d.cena?'<p><span class="ok">Cena:</span> '+d.cena+'</p>':'')+
-   '<button class="del" data-del="'+d.fecha+'">Borrar</button></div>';
- }).join("")||'<p class="sub">Aún no hay días guardados.</p>';
- h.querySelectorAll("[data-del]").forEach(function(b){
-  b.onclick=function(){
-   localStorage.setItem("dieta-hg-registro",JSON.stringify(leer().filter(function(d){return d.fecha!==b.dataset.del})));
-   pintar();
+var COMPRA=["Yogur natural sin azúcar","Nueces","Almendras","Manzanas","Fresas y fruta variada","Huevos","Tomates","Avena","Leche","Pan integral","Aguacate","Queso fresco",
+"Lentejas","Garbanzos","Judías blancas","Arroz integral","Patatas","Guisantes",
+"Pechuga de pollo","Pavo","Conejo o pollo para guisar","Salmón","Pescado blanco (merluza)","Pescado azul","Atún en conserva al natural","Gambas",
+"Brócoli","Espinacas y ensalada variada","Verduras para crema y sopa","Espárragos","Setas","Cebolla, ajo y zanahoria",
+"Aceite de oliva virgen extra","Especias y hierbas","Café sin azúcar"];
+function marcados(){try{return JSON.parse(localStorage.getItem("dieta-hg-compra")||"{}")}catch(e){return{}}}
+function pintarCompra(){
+ var m=marcados();
+ document.getElementById("lista-compra").innerHTML=COMPRA.map(function(item){
+  var on=m[item]?" checked":"";
+  var estilo=m[item]?' style="text-decoration:line-through;color:var(--dim)"':"";
+  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;color:var(--ink);margin:10px 0;cursor:pointer">'+
+   '<input type="checkbox" data-item="'+item+'"'+on+' style="width:24px;height:24px;flex:none" />'+
+   '<span'+estilo+'>'+item+'</span></label>';
+ }).join("");
+ document.querySelectorAll("#lista-compra input").forEach(function(c){
+  c.onchange=function(){
+   var mm=marcados(); mm[c.dataset.item]=c.checked;
+   localStorage.setItem("dieta-hg-compra",JSON.stringify(mm));
+   pintarCompra();
   };
  });
 }
-document.getElementById("fecha").value=new Date().toISOString().slice(0,10);
-document.getElementById("guardar").onclick=function(){
- var d={fecha:document.getElementById("fecha").value,
-  desayuno:document.getElementById("desayuno").value.trim(),
-  comida:document.getElementById("comida").value.trim(),
-  cena:document.getElementById("cena").value.trim(),
-  peso:document.getElementById("peso").value};
- if(!d.fecha)return;
- var datos=leer().filter(function(x){return x.fecha!==d.fecha});
- datos.push(d);
- localStorage.setItem("dieta-hg-registro",JSON.stringify(datos));
- pintar();
- this.textContent="¡Guardado!";
- var b=this;setTimeout(function(){b.textContent="Guardar día"},1500);
+document.getElementById("limpiar").onclick=function(){
+ localStorage.removeItem("dieta-hg-compra"); pintarCompra();
 };
-pintar();
+pintarCompra();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
