@@ -1,4 +1,4 @@
-var CACHE = "dieta-hg-v21";
+var CACHE = "dieta-hg-v22";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(["./", "index.html", "manifest.webmanifest", "icon.svg"]);
