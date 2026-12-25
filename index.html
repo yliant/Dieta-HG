@@ -99,7 +99,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v33</footer>
+<footer>App creada por Yliant Boulanne Varassona · v34</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -111,7 +111,7 @@ var PLAN=[
  ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco","Chocolate negro 85% (una onza)"]
 ];
 document.getElementById("plan").innerHTML=PLAN.map(function(d){
- return '<div class="card"><h2>'+d[0]+' 47</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
+ return '<div class="card"><h2>'+d[0]+' <span style="color:#ffd21a">47</span></h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
@@ -141,7 +141,7 @@ function pintarCompra(){
     '<input type="checkbox" data-item="'+clave+'"'+on+' style="width:24px;height:24px;flex:none" />'+
     '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
   }).join("");
-  return '<h2 style="margin-top:22px">'+dia[0]+' 47</h2>'+items;
+  return '<h2 style="margin-top:22px">'+dia[0]+' <span style="color:#ffd21a">47</span></h2>'+items;
  }).join("");
  document.querySelectorAll("#lista-compra input").forEach(function(c){
   c.onchange=function(){
