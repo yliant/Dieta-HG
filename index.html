@@ -78,14 +78,14 @@
 </section>
 
 <section id="semanal">
-  <div class="card"><h2>🛒 Compra de toda la semana</h2>
+  <div class="card"><h2>🛒 Compra de toda la semana · SEMANA 0</h2>
     <div id="lista-semanal"></div>
     <button class="big" id="limpiar-semanal">Desmarcar todo</button>
   </div>
 </section>
 
 <section id="generica">
-  <div class="card"><h2 style="text-align:center">🛒 Lista de compra genérica</h2>
+  <div class="card"><h2 style="text-align:center">🛒 Lista de compra genérica · SEMANA 0</h2>
     <p style="color:#ffffff;text-align:center">Cantidades sumadas de las dos apps. En <span style="color:#ff8c1a">naranja</span>, los alimentos que coinciden en las dos.</p>
     <div id="lista-generica"></div>
     <button class="big" id="limpiar-generica">Desmarcar todo</button>
@@ -93,13 +93,13 @@
 </section>
 
 <section id="compra">
-  <div class="card"><h2>🛒 Según el menú de cada día</h2>
+  <div class="card"><h2>🛒 Según el menú de cada día · SEMANA 0</h2>
     <div id="lista-compra"></div>
     <button class="big" id="limpiar">Desmarcar todo</button>
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v27</footer>
+<footer>App creada por Yliant Boulanne Varassona · v28</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -110,7 +110,7 @@ var PLAN=[
  ["Sábado","Fruta y yogur natural","Pescado azul con patata cocida y ensalada","Revuelto de setas y gambas","Gelatina sin azúcar"],
  ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco","Chocolate negro 85% (una onza)"]
 ];
-document.getElementById("plan").innerHTML=PLAN.map(function(d){
+document.getElementById("plan").innerHTML='<div class="card"><h2 style="text-align:center">SEMANA 0</h2></div>'+PLAN.map(function(d){
  return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 document.querySelectorAll(".tabs button").forEach(function(b){
