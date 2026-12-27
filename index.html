@@ -102,7 +102,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v45</footer>
+<footer>App creada por Yliant Boulanne Varassona · v46</footer>
 <script>
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
@@ -122,7 +122,8 @@ var PLAN48=[
  ["Domingo","Fruta y yogur natural","Salmón a la plancha con espárragos","Ensalada de lentejas con huevo cocido","Chocolate negro 85% (una onza)"]
 ];
 document.getElementById("plan").innerHTML+=PLAN48.map(function(d){
- return '<div class="card"><h2>'+d[0]+' <span style="color:#ffd21a">semana 48</span></h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
+ var sem=(d[0]=="Viernes"||d[0]=="Sábado"||d[0]=="Domingo")?"semana 1":"semana 48";
+ return '<div class="card"><h2>'+d[0]+' <span style="color:#ffd21a">'+sem+'</span></h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 var COMPRA_DIAS48=[
  ["Lunes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Tomate","1"],["Garbanzos","80 g"],["Espinacas","150 g"],["Lubina","200 g"],["Calabacín","1"],["Pera","1"],["Nueces","20 g"]]],
